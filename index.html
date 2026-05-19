@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Portfolio | Strategy Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#09090b',
+                        surfaceCard: '#18181b',
+                        borderMuted: '#27272a',
+                        accentPrimary: '#3b82f6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            background-color: #09090b;
+            color: #fafafa;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+        @keyframes slideLeft {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .animate-slideLeft {
+            animation: slideLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-zinc-100 antialiased font-sans selection:bg-blue-500/20 selection:text-blue-200">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // DATA LAYER - Project Case Studies
+        const projectsData = [
+            {
+                id: "portfolio-stress-tester",
+                title: "Portfolio Stress Tester",
+                subtitle: "Interactive Financial Risk Simulation Platform",
+                problem: "Retail investors do not understand downside market risks, look only at nominal gains, and lack accessible institutional-grade tools to visualize how a macro crisis affects their personal assets.",
+                role: "Product Prototype Study",
+                tags: ["Fintech", "Risk Analytics", "Data Visualization", "Simulation"],
+                tools: ["React", "Tailwind CSS", "Recharts", "Mock Finance APIs"],
+                overview: "A lightweight financial web simulator enabling users to build a custom asset mix, evaluate portfolio drawdowns against historical parameters, and explore automated mitigation insights.",
+                research: "Analyzed gaps between institutional platforms (Morningstar) and retail tools. Discovered that modern retail investors avoid traditional risk metrics (like Standard Deviation) but engage deeply with clear, real-world comparative loss scenarios.",
+                painPoints: [
+                    "Users isolate calculations to individual assets without assessing overall diversification health.",
+                    "Traditional institutional platforms carry steep subscription models and alienating mathematical jargon."
+                ],
+                competitiveAnalysis: "Incumbents focus heavily on retroactive portfolio tracking. This tool isolates forward-looking stress vectors (Tech Selloffs, Inflation Spikes, Interest Rate Hikes) to answer 'What happens if the market falls tomorrow?'",
+                strategy: "Prioritized an MVP with an allocation calculator bounded at 100%, linked directly to basic dynamic asset multipliers representing market contractions.",
+                prioritization: "Utilized the RICE Framework. Focused engineering efforts on real-time comparative charts (High Reach, High Impact) while pushing complex statistical integrations out of MVP scope.",
+                kpis: "North Star: Scenario Completion Rate (Percentage of visitors running at least one macro simulation). Secondary: Session length depth.",
+                outcome: "Successfully engineered a clean visual interface that eliminates cognitive friction. Delivered structured data insights that transparently flag portfolio over-concentration risks.",
+                learnings: "Financial risk education requires micro-copy transparency; embedding helpful UI explanations alongside metrics improves user retention and prevents misinterpretations.",
+                liveUrl: "https://habib-khan007.github.io/portfolio-stress-tester/"
+            },
+            {
+                id: "trim-and-style",
+                title: "Trim & Style",
+                subtitle: "AI-Driven Grooming Recommendation Platform",
+                problem: "Consumers suffer from high decision anxiety before haircuts because they cannot map generalized styles to their unique face shapes, resulting in misaligned styling and poor salon communication.",
+                role: "UX & Personalization Strategy Study",
+                tags: ["AI Discovery", "Fashion Tech", "Personalization", "Consumer UX"],
+                tools: ["React Flow", "Tailwind CSS", "Framer Motion", "OpenCV Logic Map"],
+                overview: "A responsive recommendation architecture matching users' geometric face shapes, hair textures, and maintenance preferences to stylized grooming cards to eliminate salon anxiety.",
+                research: "Conducted user research with young adults (ages 16–35) and professional stylists. Identified that visual layout references are the primary bridge used to resolve communication barriers during appointments.",
+                painPoints: [
+                    "Inspiration is scattered across unvetted social media tags with zero structural search alignment.",
+                    "Users struggle to evaluate hair maintenance metrics relative to their daily workflows."
+                ],
+                competitiveAnalysis: "Unlike legacy beauty apps that rely heavily on generic filter overlays, Trim & Style maps recommendations directly to the intersecting parameters of hair behavior and facial structure.",
+                strategy: "Designed a clean progress pipeline: Attribute Selection -> Recommendation Filtering Engine -> Interactive Style Cards.",
+                prioritization: "MoSCoW Method. Classified Manual Attribute Filtering and Favorite Bookmarking as 'Must-Haves' for the application baseline, while placing automated AR Virtual Try-On into 'Could-Have' feature groups.",
+                kpis: "North Star: Actionable Save/Favorite Conversion Rate. Secondary: Style Exploration Depth per user session.",
+                outcome: "Developed a responsive mobile-first grid engine that allows users to rapidly save preferred looks to show directly to their barber, eliminating styling surprises.",
+                learnings: "In consumer lifestyle applications, high-quality images and minimal text choices significantly outperform text-heavy interfaces, proving that clean visual systems drive natural retention loops.",
+                liveUrl: "https://habib-khan007.github.io/trim-and-style/"
+            }
+        ];
+
+        // FIXED EXPERIENCE TIMELINE - ONLY CERTIFICATION WITH UPDATED TEXT
+        const experienceData = [
+            { 
+                id: 1, 
+                role: "Product Management Certified", 
+                company: "Udemy", 
+                period: "2024", 
+                type: "CERTIFICATION",
+                icon: "award",
+                bullets: [
+                    "Learned product lifecycle: ideation → PRD → launch → iteration",
+                    "Built skills in user research, market analysis, and product strategy",
+                    "Practiced creating PRDs, roadmaps, and product teardowns"
+                ]
+            }
+        ];
+
+        // SKILLS INVENTORY FROM ATTACHED IMAGE
+        const skillGroups = [
+            { 
+                category: "Core Product Competencies", 
+                skills: ["Product Management", "Product management cycle", "PRD", "Product Teardowns", "User Journey Mapping", "RICE / MoSCoW Prioritization", "A/B Testing Loops", "Market sizing (TAM/SAM)"] 
+            },
+            { 
+                category: "Analytics & UI", 
+                skills: ["Mixpanel tracking", "Amplitude Lifecycle", "Tableau Frameworks", "Excel", "Notion", "UX", "SQL Foundations"] 
+            },
+            { 
+                category: "Agile, Project & Tool Delivery", 
+                skills: ["Agile", "Jira", "Scrum", "Trello", "Figma Prototyping", "Information Architecture", "MS Word", "MS powerpoint"] 
+            },
+            { 
+                category: "Leadership & Mindset", 
+                skills: ["Communication Skills", "Analytical and Critical Thinking", "Adaptability", "Team Collaboration", "Problem-Solving", "Leadership", "Engineering Expertise"] 
+            }
+        ];
+
+        // GLOBAL UTILITY COMPONENTS
+        function CustomCursor() {
+            const [position, setPosition] = useState({ x: -100, y: -100 });
+            useEffect(() => {
+                const handleMouseMove = (e) => setPosition({ x: e.clientX, y: e.clientY });
+                window.addEventListener('mousemove', handleMouseMove);
+                return () => window.removeEventListener('mousemove', handleMouseMove);
+            }, []);
+            return (
+                <div 
+                    className="fixed pointer-events-none z-50 hidden md:block transition-transform duration-75 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"
+                    style={{ left: `${position.x}px`, top: `${position.y}px` }}
+                />
+            );
+        }
+
+        function ScrollProgress() {
+            const [width, setWidth] = useState('0%');
+            useEffect(() => {
+                const handleScroll = () => {
+                    const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    setWidth(totalHeight > 0 ? `${(window.scrollY / totalHeight) * 100}%` : '0%');
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+            return <div className="fixed top-0 left-0 h-[2px] bg-blue-500 z-50 transition-all duration-75" style={{ width }} />;
+        }
+
+        function Navbar() {
+            const [isOpen, setIsOpen] = useState(false);
+            const [scrolled, setScrolled] = useState(false);
+            useEffect(() => {
+                const handleScroll = () => setScrolled(window.scrollY > 20);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+            const links = ['About', 'Projects', 'Experience', 'Skills', 'Contact'];
+            return (
+                <nav className={`fixed top-0 w-full z-40 transition-all duration-300 ${scrolled ? 'bg-darkBg/80 backdrop-blur-md border-b border-borderMuted py-4' : 'bg-transparent py-6'}`}>
+                    <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
+                        <a href="#" className="flex items-center gap-2 font-semibold tracking-tight text-white hover:opacity-80 transition-opacity">
+                            <i data-lucide="layers" class="text-blue-500 w-5 h-5"></i>
+                            <span>Sana's ProductFolio</span>
+                        </a>
+                        <div className="hidden md:flex items-center gap-8">
+                            {links.map(l => (
+                                <a key={l} href={`#${l.toLowerCase()}`} className="text-sm text-zinc-400 hover:text-white transition-colors font-medium">{l}</a>
+                            ))}
+                        </div>
+                        <button className="md:hidden text-zinc-400 hover:text-white" onClick={() => setIsOpen(!isOpen)}>
+                            <i data-lucide={isOpen ? "x" : "menu"}></i>
+                        </button>
+                    </div>
+                    {isOpen && (
+                        <div className="md:hidden absolute top-full left-0 w-full bg-darkBg border-b border-borderMuted px-6 py-6 flex flex-col gap-4">
+                            {links.map(l => (
+                                <a key={l} href={`#${l.toLowerCase()}`} onClick={() => setIsOpen(false)} className="text-zinc-400 hover:text-white text-lg font-medium">{l}</a>
+                            ))}
+                        </div>
+                    )}
+                </nav>
+            );
+        }
+
+        // LAYOUT SECTIONS
+        function Hero() {
+            return (
+                <section className="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden px-6">
+                    <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
+                    <div className="max-w-4xl mx-auto text-center z-10">
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6">
+                            I build products with <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">user-first thinking</span> & analytical execution.
+                        </h1>
+                        <p className="text-base md:text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                            Focusing on breaking down complex market problems into clean, functional product features backed by quantitative validation metrics, UX research, and framework execution.
+                        </p>
+                        <div className="flex flex-wrap justify-center items-center gap-4">
+                            <a href="#projects" className="px-6 py-3 bg-white text-darkBg font-medium rounded-lg text-sm hover:bg-zinc-200 transition-colors flex items-center gap-2 group">
+                                View Projects <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="mailto:sanajamiamilliaislamia@gmail.com" className="p-3 bg-surfaceCard text-zinc-300 border border-borderMuted rounded-lg hover:text-white hover:bg-zinc-800 transition-all flex items-center gap-2 text-sm">
+                                <i data-lucide="mail" class="w-4 h-4"></i> Email Me
+                            </a>
+                            <a href="https://www.linkedin.com/in/sana-habib-5a7720282" target="_blank" rel="noopener noreferrer" className="p-3 bg-surfaceCard text-zinc-300 border border-borderMuted rounded-lg hover:text-white hover:bg-zinc-800 transition-all flex items-center justify-center">
+                                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        function About() {
+            const pillars = [
+                { icon: "compass", color: "text-blue-400", title: "Product Strategy", desc: "Defining clear North Star visions through continuous market analysis and alignment with overarching business strategy pillars." },
+                { icon: "search", color: "text-purple-400", title: "User Research", desc: "Extracting actionable insights from qualitative interviews and structured testing cycles to accurately map core pain-points." },
+                { icon: "bar-chart-3", color: "text-emerald-400", title: "Data Analysis", desc: "Setting core instrumentation models to optimize the active user acquisition funnel and reduce step-by-step product friction." },
+                { icon: "cpu", color: "text-pink-400", title: "AI Tooling Exploration", desc: "Leveraging structured prompts, system parameters, and LLM orchestration to rapidly build and ship intelligent prototypes." },
+                { icon: "users", color: "text-amber-400", title: "Cross-functional Leadership", desc: "Bridging communication paths cleanly across Engineering, UX Design, Corporate Legal, and Business Operations loops." },
+                { icon: "target", color: "text-cyan-400", title: "Ruthless Prioritization", desc: "Using structured data lenses (RICE, MoSCoW) to maximize high-leverage product features under real constraint realities." }
+            ];
+            
+            useEffect(() => { if (window.lucide) lucide.createIcons(); }, []);
+
+            return (
+                <section id="about" className="py-24 max-w-6xl mx-auto px-6 border-t border-borderMuted">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+                        <div className="lg:sticky lg:top-24">
+                          <h2 className="text-xs uppercase tracking-widest text-blue-500 font-semibold mb-3">About Me</h2>
+                          <p className="text-3xl font-bold tracking-tight text-white mb-6">The Mindset Behind the Metrics.</p>
+                          <p className="text-zinc-400 leading-relaxed mb-6">
+                            I don't just look at code; I focus entirely on systemic execution. I thrive at the intersections where technical architecture variables, user psychology needs, and core structural market strategies meet.
+                          </p>
+                        </div>
+                        <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {pillars.map((p, i) => (
+                                <div key={i} className="p-6 bg-surfaceCard border border-borderMuted rounded-xl flex flex-col gap-3 hover:border-zinc-700 transition-all hover:-translate-y-1 duration-200">
+                                    <div className="p-2 bg-zinc-900 w-fit rounded-lg border border-borderMuted">
+                                        <i data-lucide={p.icon} class={p.color}></i>
+                                    </div>
+                                    <h3 className="text-base font-semibold text-white mt-2">{p.title}</h3>
+                                    <p className="text-sm text-zinc-400 leading-relaxed">{p.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // DETAILED MODAL - CASE STUDY OVERVIEW
+        function ProjectModal({ project, onClose }) {
+            useEffect(() => { if (window.lucide) lucide.createIcons(); }, [project]);
+            return (
+                <div className="fixed inset-0 z-50 flex items-center justify-end bg-darkBg/60 backdrop-blur-sm p-4 md:p-6">
+                    <div className="absolute inset-0" onClick={onClose} />
+                    <div className="relative w-full max-w-3xl h-full bg-surfaceCard border-l border-borderMuted rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10 animate-slideLeft">
+                        <div className="p-6 border-b border-borderMuted bg-zinc-900/40 flex justify-between items-center">
+                            <div>
+                                <span className="text-xs text-blue-500 font-mono tracking-wider uppercase">{project.role}</span>
+                                <h3 className="text-xl font-bold text-white">{project.title}</h3>
+                            </div>
+                            <button onClick={onClose} className="p-2 text-zinc-400 hover:text-white bg-zinc-900 border border-borderMuted rounded-lg transition-colors">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <div className="p-8 overflow-y-auto space-y-8 flex-1 text-sm leading-relaxed text-zinc-300">
+                            
+                            <div className="p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                <div>
+                                    <span className="text-xs text-blue-400 font-semibold uppercase tracking-wider block">Live Deployment Link</span>
+                                    <span className="text-xs text-zinc-400 font-mono break-all">{project.liveUrl}</span>
+                                </div>
+                                <a 
+                                    href={project.liveUrl} 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="px-4 py-2 bg-blue-500 text-white text-xs font-semibold rounded-lg hover:bg-blue-600 transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-lg shadow-blue-500/10"
+                                >
+                                    View Live Project <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+
+                            <div>
+                                <h4 className="text-white font-semibold flex items-center gap-2 mb-2 text-base">
+                                    <i data-lucide="compass" class="text-blue-400 w-4 h-4"></i> Executive Summary
+                                </h4>
+                                <p>{project.overview}</p>
+                            </div>
+
+                            <div className="p-5 bg-zinc-900/60 rounded-xl border border-borderMuted">
+                                <h4 className="text-white font-semibold flex items-center gap-2 mb-2">
+                                    <i data-lucide="alert-circle" class="text-rose-400 w-4 h-4"></i> The Core Problem Space
+                                </h4>
+                                <p className="text-zinc-400 text-xs leading-normal">{project.problem}</p>
+                            </div>
+                            
+                            <div>
+                                <h4 className="text-white font-semibold mb-2 text-base">User Discovery & Insights</h4>
+                                <p className="mb-3">{project.research}</p>
+                                <div className="space-y-2">
+                                    {project.painPoints.map((pt, i) => (
+                                        <div key={i} className="p-3 bg-zinc-900/30 rounded border-l-2 border-amber-500 text-xs text-zinc-400">{pt}</div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 className="text-white font-semibold mb-2">Strategic Differentiation</h4>
+                                    <p className="text-zinc-400 text-xs">{project.competitiveAnalysis}</p>
+                                </div>
+                                <div>
+                                    <h4 className="text-white font-semibold mb-2">MVP Phasing Parameters</h4>
+                                    <p className="text-zinc-400 text-xs">{project.strategy}</p>
+                                </div>
+                            </div>
+
+                            <div className="p-5 bg-zinc-900/40 rounded-xl border border-borderMuted">
+                                <h4 className="text-white font-semibold mb-2 flex items-center gap-2">
+                                    <i data-lucide="trending-up" class="text-purple-400 w-4 h-4"></i> Prioritization & Metrics Strategy
+                                </h4>
+                                <p className="text-zinc-400 text-xs mb-1"><strong className="text-zinc-300">Framework Used:</strong> {project.prioritization}</p>
+                                <p className="text-zinc-400 text-xs"><strong className="text-zinc-300">Designated North Star KPI:</strong> {project.kpis}</p>
+                            </div>
+
+                            <div>
+                                <h4 className="text-white font-semibold mb-2 text-base">Operational Outcome</h4>
+                                <p className="mb-4">{project.outcome}</p>
+                                <p className="p-4 bg-blue-500/5 text-blue-400/90 rounded-lg border border-blue-500/10 text-xs">
+                                    <strong>Retrospective Takeaway:</strong> {project.learnings}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Projects() {
+            const [selectedProject, setSelectedProject] = useState(null);
+            useEffect(() => { if (window.lucide) lucide.createIcons(); }, []);
+            return (
+                <section id="projects" className="py-24 max-w-6xl mx-auto px-6 border-t border-borderMuted">
+                    <div className="mb-12">
+                        <h2 className="text-xs uppercase tracking-widest text-blue-500 font-semibold mb-3">Featured Projects</h2>
+                        <p className="text-3xl font-bold tracking-tight text-white">Shipped Enhancements & Case Studies.</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {projectsData.map((project) => (
+                            <div 
+                                key={project.id}
+                                onClick={() => setSelectedProject(project)}
+                                className="group relative bg-surfaceCard border border-borderMuted rounded-xl overflow-hidden cursor-pointer hover:border-blue-500/50 transition-all flex flex-col h-full"
+                            >
+                                <div className="p-8 flex flex-col flex-grow">
+                                    <div className="flex flex-wrap gap-2 mb-4">
+                                        {project.tags.map(t => (
+                                            <span key={t} className="text-[10px] uppercase font-medium px-2 py-0.5 bg-zinc-900 border border-borderMuted rounded text-zinc-400">{t}</span>
+                                        ))}
+                                    </div>
+                                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">{project.title}</h3>
+                                    <p className="text-sm text-zinc-400 font-medium mb-4">{project.subtitle}</p>
+                                    <div className="p-4 bg-zinc-900/60 border border-borderMuted/60 rounded-lg">
+                                        <span className="text-xs uppercase tracking-wider font-semibold text-zinc-500 block mb-1">Problem Space:</span>
+                                        <p className="text-sm text-zinc-300 line-clamp-2">{project.problem}</p>
+                                    </div>
+                                </div>
+                                <div className="px-8 py-4 bg-zinc-900/50 border-t border-borderMuted flex justify-between items-center text-xs font-medium text-zinc-400 group-hover:text-white transition-colors">
+                                    <span>Explore Detailed Strategy & PRD</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    {selectedProject && (
+                        <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+                    )}
+                </section>
+            );
+        }
+
+        // EXPERIENCE TIMELINE SECTION (Cleaned to show only Udemy Certification)
+        function Experience() {
+            useEffect(() => { if (window.lucide) lucide.createIcons(); }, []);
+            return (
+                <section id="experience" className="py-24 max-w-6xl mx-auto px-6 border-t border-borderMuted">
+                    <div className="mb-12">
+                        <h2 className="text-xs uppercase tracking-widest text-blue-500 font-semibold mb-3">Timeline</h2>
+                        <p className="text-3xl font-bold tracking-tight text-white">Credentials & Growth Milestones.</p>
+                    </div>
+                    <div className="relative border-l border-borderMuted pl-6 space-y-10 max-w-3xl ml-4">
+                        {experienceData.map((item) => (
+                            <div key={item.id} className="relative group">
+                                <div className="absolute -left-[31px] top-1.5 p-1 bg-darkBg border border-borderMuted text-zinc-400 rounded-full group-hover:border-blue-500 transition-colors">
+                                    <i data-lucide={item.icon} class="w-3 h-3"></i>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-2">
+                                    <span className="text-xs font-mono font-medium px-2 py-0.5 rounded bg-zinc-900 border border-borderMuted text-zinc-400 flex items-center gap-1.5">
+                                        {item.period}
+                                    </span>
+                                    <span className="text-xs text-blue-500 font-semibold uppercase tracking-wider">{item.type}</span>
+                                </div>
+                                <h3 className="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">{item.role}</h3>
+                                <p className="text-sm font-medium text-zinc-400 mb-2">{item.company}</p>
+                                
+                                <div className="text-sm text-zinc-500 leading-relaxed space-y-2 mt-2">
+                                    {item.bullets.map((bullet, index) => (
+                                        <p key={index}>{index === 0 ? "" : "• "}{bullet}</p>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            );
+        }
+
+        function Skills() {
+            return (
+                <section id="skills" className="py-24 max-w-6xl mx-auto px-6 border-t border-borderMuted">
+                    <div className="mb-12">
+                        <h2 className="text-xs uppercase tracking-widest text-blue-500 font-semibold mb-3">Skills Inventory</h2>
+                        <p className="text-3xl font-bold tracking-tight text-white">Execution Toolkit Capabilities.</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {skillGroups.map((group, idx) => (
+                            <div key={idx} className="p-6 bg-surfaceCard border border-borderMuted rounded-xl">
+                                <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider border-b border-borderMuted/60 pb-3 mb-4">{group.category}</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {group.skills.map(s => (
+                                        <span key={s} className="px-3 py-1.5 bg-zinc-900 border border-borderMuted rounded-lg text-xs font-medium text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors">
+                                            {s}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            );
+        }
+
+        function Contact() {
+            const socialActions = [
+                { label: "Email Directly", detail: "sanajamiamilliaislamia@gmail.com", href: "mailto:sanajamiamilliaislamia@gmail.com", icon: "mail", target: "_self" },
+                { label: "Connect on LinkedIn", detail: "linkedin.com/in/sana-habib-5a7720282", href: "https://www.linkedin.com/in/sana-habib-5a7720282", icon: "linkedin", target: "_blank" }
+            ];
+            useEffect(() => { if (window.lucide) lucide.createIcons(); }, []);
+            return (
+                <section id="contact" className="py-24 max-w-6xl mx-auto px-6 border-t border-borderMuted">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <div>
+                            <h2 className="text-xs uppercase tracking-widest text-blue-500 font-semibold mb-3">Get In Touch</h2>
+                            <p className="text-3xl font-bold tracking-tight text-white mb-6">Let's Discuss Strategy or Execution loops.</p>
+                            <p className="text-zinc-400 leading-relaxed mb-6">
+                                Looking for an analytical, product-minded operator who can integrate seamlessly with engineering teams and decode raw user behaviors? Drop a line anytime.
+                            </p>
+                            <p className="text-zinc-500 text-xs font-mono">Based in Patna, India • Hybrid/Remote Options</p>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {socialActions.map((act, i) => (
+                                <a key={i} href={act.href} target={act.target} rel="noopener noreferrer" className="p-5 bg-surfaceCard border border-borderMuted rounded-xl flex flex-col justify-between group hover:border-blue-500/40 transition-colors">
+                                    <div className="p-2 bg-zinc-900 rounded-lg border border-borderMuted w-fit text-zinc-400 group-hover:text-blue-400 transition-colors">
+                                        <i data-lucide={act.icon} class="w-5 h-5"></i>
+                                    </div>
+                                    <div className="mt-8">
+                                        <span className="text-[11px] text-zinc-500 uppercase tracking-wider block mb-1">{act.label}</span>
+                                        <span className="text-xs text-zinc-400 block mb-2 truncate group-hover:text-zinc-300 transition-colors font-mono">{act.detail}</span>
+                                        <span className="text-sm font-medium text-white group-hover:text-blue-400 transition-colors flex items-center gap-1">
+                                            Open Link <i data-lucide="arrow-up-right" class="w-3 h-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>
+                                        </span>
+                                    </div>
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // ENTRY HUB
+        function App() {
+            useEffect(() => {
+                if (window.lucide) lucide.createIcons();
+            }, []);
+
+            return (
+                <div className="min-h-screen relative">
+                    <ScrollProgress />
+                    <CustomCursor />
+                    <Navbar />
+                    <main>
+                        <Hero />
+                        <About />
+                        <Projects />
+                        <Experience />
+                        <Skills />
+                        <Contact />
+                    </main>
+                    <footer className="py-8 text-center text-xs text-zinc-600 border-t border-borderMuted max-w-6xl mx-auto px-6">
+                        <p>© {new Date().getFullYear()} ProductFolio Hub. Built natively utilizing Static CDN Infrastructure.</p>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
